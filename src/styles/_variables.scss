@@ -1,0 +1,25 @@
+// Colors
+$color-bg-light: #F9F9F9;
+$color-bg-light-grey: #f1f1f1;
+$color-dark: #141416;
+$color-white: #ffffff;
+
+// Breakpoints
+$breakpoint-mobile: 375px;
+$breakpoint-tablet: 1024px;
+$breakpoint-desktop: 1440px;
+$breakpoint-desktop-xl: 1920px;
+$breakpoint-2k: 2560px;
+$breakpoint-4k: 3840px;
+
+// Transitions
+$transition-fast: 0.2s ease;
+$transition-normal: 0.3s ease;
+$transition-slow: 0.5s ease;
+
+// Mixins
+@mixin container {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+}

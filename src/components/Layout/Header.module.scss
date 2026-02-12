@@ -1,0 +1,188 @@
+@use '../../styles/variables' as *;
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 46px 0;
+  background: $color-white;  
+  transition: all $transition-normal;
+
+	@media (max-width: $breakpoint-tablet) {
+    padding: 33px 0;
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    padding: 30px 0;
+  }
+}
+
+.scrolled {
+	background-color: $color-bg-light-grey;   
+}
+
+.container {
+  @include container;
+  @include flex-between;
+	margin: 0 $container-margin-desktop-xl;
+	max-width: 555px;
+
+	@media (max-width: $breakpoint-desktop) {
+    margin: 0 $container-margin-desktop;
+  }
+
+	@media (max-width: $breakpoint-tablet) {
+    margin: 0 $container-margin-tablet;
+		max-width: 397px;
+  }
+
+	@media (max-width: $breakpoint-mobile-lg) {
+ 		margin: 0 30px;
+		gap: 20px;
+		justify-content: flex-start;
+  }
+
+	@media (max-width: $breakpoint-mobile) {
+    margin: 0 $container-margin-mobile;
+		justify-content: space-between;
+		max-width: 315px;
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: $color-dark;
+  z-index: 101;
+}
+
+.logoText {
+	display: none;
+	font-family: var(--font-poppins);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0;
+
+  @media (max-width: $breakpoint-mobile) {
+    display: inline;
+  }
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+
+  @media (max-width: $breakpoint-tablet) {
+    gap: 32px;
+  }
+
+	@media (max-width: $breakpoint-mobile-lg) {
+ 		gap: 14px;
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    position: fixed;
+    top: 104px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+		padding: 46px 30px;
+    flex-direction: column;
+    justify-content: start;
+    align-items: start;
+    background-color: $color-white;
+    gap: 20px;
+    transform: translateY(-100%);
+    transition: transform $transition-normal;
+    z-index: 99;
+		
+		
+		&::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 30px;
+			right: 30px;
+			height: 1px;
+			background-color: transparent;
+		}
+  }
+}
+
+.navOpen {
+  @media (max-width: $breakpoint-mobile) {
+    transform: translateY(0);
+		&::before {
+      background-color: $color-light-grey;
+    }
+  }
+}
+
+.navLink {
+	font-family: var(--font-inter);
+	font-size: 18px;
+	line-height: 26px;
+	font-weight: 500;
+	color: $color-grey;
+  letter-spacing: 0;
+  transition: color $transition-fast, font-weight $transition-fast;
+
+  &:hover {
+    font-weight: 700;
+		color: $color-black;
+  }
+
+	@media (max-width: $breakpoint-tablet) {
+    font-size: 14px;
+		line-height: 16px;
+    font-weight: 500;
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    font-size: 40px;
+    font-weight: 500;
+		line-height: 42px;
+  }
+}
+
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  gap: 9px;
+  z-index: 101;
+
+  @media (max-width: $breakpoint-mobile) {
+    display: flex;
+  }
+
+  span {
+    width: 31.5px;
+    height: 2px;
+    background-color: $color-black;
+    transition: transform $transition-fast, opacity $transition-fast;
+  }
+}
+
+.burgerOpen {
+  span:nth-child(1) {
+    transform: translateY(11px) rotate(45deg);
+  }
+
+  span:nth-child(2) {
+    opacity: 0;
+  }
+
+  span:nth-child(3) {
+    transform: translateY(-11px) rotate(-45deg);
+  }
+}
+
+

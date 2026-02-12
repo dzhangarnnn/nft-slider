@@ -3,9 +3,13 @@ $color-bg-light: #F9F9F9;
 $color-bg-light-grey: #f1f1f1;
 $color-dark: #141416;
 $color-white: #ffffff;
+$color-grey: #606060;
+$color-light-grey:#CBCBCB;
+$color-black: #000000;
 
 // Breakpoints
 $breakpoint-mobile: 375px;
+$breakpoint-mobile-lg: 500px;
 $breakpoint-tablet: 1024px;
 $breakpoint-desktop: 1440px;
 $breakpoint-desktop-xl: 1920px;
@@ -17,9 +21,21 @@ $transition-fast: 0.2s ease;
 $transition-normal: 0.3s ease;
 $transition-slow: 0.5s ease;
 
+// Container
+$container-margin-mobile: 30px;
+$container-margin-tablet: 67px;
+$container-margin-desktop: 97px;
+$container-margin-desktop-xl: 337px;
+
 // Mixins
 @mixin container {
   width: 100%;
   max-width: 1920px;
   margin: 0 auto;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }

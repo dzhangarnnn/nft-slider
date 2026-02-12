@@ -1,5 +1,6 @@
 import { Inter, Poppins } from "next/font/google";
 import './globals.scss';
+import { StoreProvider } from "@/lib/store";
 
 
 const inter = Inter({
@@ -22,7 +23,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.variable} ${poppins.variable}`}>
-        {children}
+        <StoreProvider>{children}</StoreProvider>
       </body>
     </html>
   );

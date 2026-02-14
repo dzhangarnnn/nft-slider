@@ -8,9 +8,9 @@
 
 .main {
   flex: 1;
-  padding-top: 145px;
+  padding-top: rem(145);
 
   @media (max-width: $breakpoint-tablet) {
-    padding-top: 104px;
+    padding-top: rem(104);
   }
 }

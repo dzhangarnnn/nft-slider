@@ -1,3 +1,5 @@
+@use "sass:math";
+
 // Colors
 $color-bg-light: #F9F9F9;
 $color-bg-light-grey: #f1f1f1;
@@ -6,12 +8,17 @@ $color-white: #ffffff;
 $color-grey: #606060;
 $color-light-grey:#CBCBCB;
 $color-black: #000000;
+$color-silver-grey: #B9B9B9;
+$color-cool-gray: #818181;
+$color-muted-gray: #999999;
 
 // Breakpoints
 $breakpoint-mobile: 375px;
 $breakpoint-mobile-lg: 500px;
+$breakpoint-tablet-sm: 768px; 
 $breakpoint-tablet: 1024px;
 $breakpoint-desktop: 1440px;
+$breakpoint-desktop-lg: 1600px;
 $breakpoint-desktop-xl: 1920px;
 $breakpoint-2k: 2560px;
 $breakpoint-4k: 3840px;
@@ -21,16 +28,30 @@ $transition-fast: 0.2s ease;
 $transition-normal: 0.3s ease;
 $transition-slow: 0.5s ease;
 
-// Container
+// Functions
+@function rem($px) {
+  @return #{math.div($px, 16)}rem;
+}
+
+// Container header
 $container-margin-mobile: 30px;
 $container-margin-tablet: 67px;
 $container-margin-desktop: 97px;
-$container-margin-desktop-xl: 337px;
+$container-margin-desktop-lg: 133px;
+$container-margin-desktop-xl: rem(337);
+
+// Container footer
+$container-padding-mobile: 24px;
+$container-padding-tablet: 69px;
+$container-padding-desktop: $container-margin-desktop;
+$container-padding-desktop-lg: $container-margin-desktop-lg;
+$container-padding-desktop-xl: $container-margin-desktop-xl;
+
 
 // Mixins
 @mixin container {
   width: 100%;
-  max-width: 1920px;
+  max-width: rem(1920);
   margin: 0 auto;
 }
 

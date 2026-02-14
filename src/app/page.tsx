@@ -1,4 +1,4 @@
-import { Header } from "@/components/Layout/Header";
+import { Footer, Header } from "@/components/Layout";
 import styles from "./page.module.scss";
 
 export default function Home() {
@@ -8,6 +8,7 @@ export default function Home() {
       <main className={styles.main}>
         Main
       </main>
+      <Footer />
     </div>
   );
 }

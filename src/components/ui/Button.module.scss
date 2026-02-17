@@ -1,0 +1,31 @@
+@use '../../styles/variables' as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: rem(14.5) rem(25);
+  border-radius: rem(12);
+  font-family: var(--font-poppins);
+  font-size: rem(14);
+  line-height: 1.5;
+  font-weight: 600;
+  white-space: nowrap;
+
+  @media (max-width: $breakpoint-tablet) {
+    padding: 10.5px 17.5px;
+    border-radius: 9px;
+    font-size: 11px;
+  }
+}
+
+.primary {
+  background-color: $color-dark;
+  color: $color-white;
+}
+
+.secondary {
+  background-color: transparent;
+  color: $color-dark;
+  border: 1px solid $color-grey;
+}

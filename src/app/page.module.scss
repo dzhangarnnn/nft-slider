@@ -9,8 +9,10 @@
 .main {
   flex: 1;
   padding-top: rem(145);
+  // min-height: rem(787);
 
   @media (max-width: $breakpoint-tablet) {
-    padding-top: rem(104);
+    padding-top: 104px;
+    // min-height: 578px;
   }
 }

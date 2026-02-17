@@ -1,0 +1,28 @@
+@use '../../styles/variables' as *;
+
+.timer {
+  display: block;
+  text-align: left;
+  width: rem(115);
+  padding: rem(10) rem(14);
+  background-color: #1C1D2059;
+  border: 1px solid #1C1D2014;
+  border-radius: rem(10);
+  font-family: var(--font-poppins);
+  font-size: rem(14);
+  font-weight: 500;
+  color: $color-white;
+  line-height: 1;
+  white-space: nowrap;
+  
+  @media (max-width: $breakpoint-tablet) {
+    width: 82px;
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    width: 88px;
+    font-size: 11px;
+  }
+}

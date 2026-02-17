@@ -1,0 +1,74 @@
+@use '../../styles/variables' as *;
+
+.section {
+  padding: 70px 0;
+  overflow: hidden;
+
+  @media (max-width: $breakpoint-tablet) {
+    padding: 50px 0;
+  }
+}
+
+.container {
+  @include container;
+}
+
+.error {
+  text-align: center;
+	font-family: var(--font-inter);
+  padding: 60px 20px;
+  color: $color-grey;
+  font-size: rem(16);
+}
+
+.title {
+	font-family: var(--font-poppins);
+  font-size: rem(46);
+	line-height: rem(48);
+  font-weight: 600;
+  color: $color-soft-grey;
+  text-align: center;
+  margin-bottom: rem(70);
+
+  @media (max-width: $breakpoint-tablet) {
+    font-size: 32px;
+		line-height: 36px;
+    margin-bottom: 50px;
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    font-size: 30px;
+    margin-bottom: 30px;
+  }
+}
+
+.loaderWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: rem(40) 0;
+}
+
+.loader {
+  width: rem(40);
+  height: rem(40);
+  border: rem(4) solid $color-light-grey;
+  border-top: rem(4) solid $color-dark;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+.sliderWrapper {
+  display: flex; // temp
+  flex-direction: column; // temp
+  gap: 10px; // temp
+  align-items: center; // temp
+}
+

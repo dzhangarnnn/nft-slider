@@ -3,22 +3,56 @@
 import { useGetNftsQuery } from "@/lib/store";
 import styles from './NftSlider.module.scss';
 import { NftCard } from "./NftCard";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Mousewheel, Navigation } from "swiper/modules";
 import type { Swiper as SwiperType } from 'swiper';
 
 import 'swiper/css';
 import 'swiper/css/navigation';
+import gsap from "gsap";
 
 export const NftSlider: React.FC = () => { 
-	const { data: nfts, isLoading, isError = true } = useGetNftsQuery()
-
+	const { data: nfts, isLoading, isError } = useGetNftsQuery()
   const cardsRef = useRef<(HTMLDivElement | null)[]>([])
   const swiperRef = useRef<SwiperType | null>(null)
   const [isBeginning, setIsBeginning] = useState(true)
   const [isEnd, setIsEnd] = useState(false)
+
+  const titleRef = useRef<HTMLHeadingElement>(null)
+  const sectionRef = useRef<HTMLElement>(null)
   
+  useEffect(() => {
+    if (!isLoading && nfts && nfts.length > 0) {
+      const ctx = gsap.context(() => {
+        if (titleRef.current) {
+          gsap.fromTo(
+            titleRef.current,
+            { opacity: 0, y: 30 },
+            { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }
+          )
+        }
+
+        const validCards = cardsRef.current.filter(Boolean)
+        if (validCards.length > 0) {
+          gsap.fromTo(
+            validCards,
+            { opacity: 0, y: 50 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.6,
+              stagger: 0.1,
+              ease: 'power3.out',
+              delay: 0.3,
+            }
+          )
+        }
+      }, sectionRef)
+
+      return () => ctx.revert()
+    }
+  }, [isLoading, nfts])
   
   const handleSlideChange = useCallback((swiper: SwiperType) => {
     setIsBeginning(swiper.isBeginning)
@@ -53,9 +87,9 @@ export const NftSlider: React.FC = () => {
 	}
 	
 	return (
-		<section className={styles.section}>
+		<section className={styles.section} ref={sectionRef}>
 			<div className={styles.container}>
-        <h2 className={styles.title}>
+        <h2 className={styles.title} ref={titleRef}>
           Weekly - Top NFT
 				</h2>
 				

@@ -47,7 +47,7 @@ export const nftsApi = createApi({
       query: () => ({
         url: 'nfts/list',
         params: {
-          per_page: 20
+          per_page: 30
         }
       }),
       transformResponse: (response: NftApiItem[]): NftCard[] => {

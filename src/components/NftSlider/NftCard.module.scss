@@ -5,6 +5,7 @@
 	padding: rem(14);
   border-radius: rem(24);
   background-color: $color-white;
+  box-shadow: rem(38) rem(12) rem(60) 0 #C7C7C799;
   display: flex;
   flex-direction: column;
 	gap: rem(20);
@@ -13,6 +14,7 @@
     width: 210px;
 		padding: rem(10);
  		border-radius: rem(18);
+    box-shadow: 28.5px 9px 45px 0px #C7C7C799;
 		gap: 14px;
   }
 }

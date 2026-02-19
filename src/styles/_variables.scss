@@ -62,3 +62,9 @@ $container-padding-desktop-xl: $container-margin-desktop-xl;
   align-items: center;
   justify-content: space-between;
 }
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

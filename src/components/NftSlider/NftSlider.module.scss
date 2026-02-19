@@ -1,7 +1,7 @@
 @use '../../styles/variables' as *;
 
 .section {
-  padding: 70px 0;
+  padding: rem(70) 0;
   overflow: hidden;
 
   @media (max-width: $breakpoint-tablet) {
@@ -16,7 +16,7 @@
 .error {
   text-align: center;
 	font-family: var(--font-inter);
-  padding: 60px 20px;
+  padding: rem(60) rem(20);
   color: $color-grey;
   font-size: rem(16);
 }
@@ -43,9 +43,7 @@
 }
 
 .loaderWrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+ @include flex-center;
   padding: rem(40) 0;
 }
 
@@ -66,9 +64,68 @@
 
 
 .sliderWrapper {
-  display: flex; // temp
-  flex-direction: column; // temp
-  gap: 10px; // temp
-  align-items: center; // temp
+  margin-bottom: rem(70);
+
+  @media (max-width: $breakpoint-tablet) {
+    margin-bottom: 50px;
+  }
 }
 
+.swiper {
+  overflow: visible !important;
+}
+
+.slide {
+  height: auto;
+  width: rem(281) !important;
+
+  @media (max-width: $breakpoint-tablet) {
+    width: 210px !important;
+  }
+}
+
+.navigation {
+ @include flex-center;
+  gap: rem(30);
+  background-color: #FCFCFD;
+  border-radius: rem(17);
+  padding: rem(20);
+  width: rem(166);
+  margin: 0 auto;
+  box-shadow: 0 rem(43) rem(34) rem(-25.87) #0F0F0F1F;
+
+
+  @media (max-width: $breakpoint-tablet) {
+    gap: 20px;
+    width: 124px;
+    border-radius: 13px;
+    padding: 15px;
+    box-shadow: 0px 32px 26px -19.4px #0F0F0F1F;
+  }
+}
+
+.navButton {
+  @include flex-center;
+  color: $color-black;
+  transition: all $transition-fast;
+
+  &:hover:not(.disabled) {
+    transform: scale(1.5);
+  }
+
+  &.disabled {
+    color: $color-grey;
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+}
+
+.navDivider {
+  width: rem(2);
+  height: rem(24);
+  background-color: #E6E8EC;
+ 
+  @media (max-width: $breakpoint-tablet) {
+    height: 18px;
+  }
+}
